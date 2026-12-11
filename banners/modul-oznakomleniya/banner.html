@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>ЕПСО — Модуль ознакомления</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;height:900px;font-family:Montserrat,sans-serif;color:#0d1f5c;overflow:hidden}
+.b{position:relative;width:1600px;height:900px;overflow:hidden;
+ background:radial-gradient(ellipse at 75% 30%,#ffffff 0%,#eaf2fd 45%,#d6e5fa 100%)}
+.cols{position:absolute;right:0;top:0;width:900px;height:520px;opacity:.18;
+ background:repeating-linear-gradient(90deg,transparent 0 46px,#7fa3d9 46px 70px,transparent 70px 110px)}
+.goldarc{position:absolute;left:-200px;top:690px;width:2100px;height:500px;border-radius:50%;
+ border-top:10px solid #d6a93f;background:#0d2a78}
+.goldarc2{position:absolute;left:900px;top:735px;width:1100px;height:400px;border-radius:50% 0 0 0;
+ background:linear-gradient(100deg,#f7e3a6,#e4bb55 60%,#c9952b)}
+.logo{position:absolute;left:60px;top:40px;width:200px;height:200px}
+.title{position:absolute;left:285px;top:38px}
+.title h1{font-size:150px;font-weight:800;letter-spacing:-4px;line-height:1;color:#0d1f5c}
+.title p{font-size:34px;font-weight:600;line-height:1.15;margin-top:6px}
+.vline{position:absolute;left:820px;top:60px;width:4px;height:170px;background:linear-gradient(#e7c46a,#b8862a)}
+.head{position:absolute;left:860px;top:52px;width:700px}
+.pill{display:inline-block;background:#0d2a78;color:#fff;font-weight:700;font-size:22px;padding:8px 22px;border-radius:30px;letter-spacing:.5px}
+.head h2{font-size:46px;font-weight:800;line-height:1.05;margin-top:14px}
+.head h3{font-style:italic;font-weight:700;font-size:24px;line-height:1.2;margin-top:12px;color:#1b3fa0}
+.steps{position:absolute;left:50px;top:275px;width:760px;background:#fff;border:3px solid #1b3fa0;border-radius:26px;
+ box-shadow:0 18px 40px rgba(13,42,120,.18);overflow:hidden}
+.steps .hd{background:linear-gradient(90deg,#0d2a78,#1b46b8);color:#fff;font-weight:700;font-size:30px;padding:14px 28px}
+.st{display:flex;align-items:center;gap:20px;padding:13px 26px;border-top:1px solid #e3ebf8}
+.st:first-of-type{border-top:0}
+.n{flex:none;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#f3d57e,#c9952b);color:#0d1f5c;
+ font-weight:800;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(201,149,43,.4)}
+.st svg{flex:none;width:44px;height:44px}
+.st b{display:block;font-size:24px;font-weight:700;line-height:1.15}
+.st span{display:block;font-size:18px;font-weight:500;color:#3b4f86;margin-top:2px}
+/* laptop */
+.lap{position:absolute;left:860px;top:270px;width:690px}
+.scr{height:420px;background:#111827;border-radius:20px 20px 0 0;padding:14px;box-shadow:0 25px 50px rgba(13,31,92,.3)}
+.ui{width:100%;height:100%;background:#f4f7fd;border-radius:6px;overflow:hidden;font-size:11px}
+.bar{display:flex;align-items:center;gap:10px;background:#fff;padding:10px 16px;border-bottom:1px solid #e2e8f4}
+.bar .t{font-weight:700;font-size:15px}.bar .s{font-size:9px;color:#56658f;line-height:1.1}
+.bar .r{margin-left:auto;display:flex;gap:6px;align-items:center}
+.lang{border:1px solid #cbd5ea;border-radius:12px;padding:2px 8px;font-size:9px}
+.lang.a{background:#1b46b8;color:#fff;border-color:#1b46b8}
+.crumb{padding:10px 16px 4px;font-size:10px;color:#56658f}
+.ui h4{padding:0 16px 8px;font-size:16px}
+.tabs{display:flex;gap:6px;padding:0 16px 8px}
+.tab{padding:5px 12px;border-radius:14px;background:#e4ebf8;font-size:10px;font-weight:600}
+.tab.a{background:#1b46b8;color:#fff}
+table{width:calc(100% - 32px);margin:0 16px;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+th{background:#eef3fc;text-align:left;font-size:9.5px;color:#56658f;padding:7px 8px;font-weight:600}
+td{padding:9px 8px;border-top:1px solid #edf1f8;font-size:10.5px;font-weight:500}
+.tag{padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700}
+.new{background:#fff2d6;color:#a86d00}.ok{background:#dcf5e5;color:#17803d}
+.btn{background:#1b46b8;color:#fff;border-radius:6px;padding:4px 10px;font-size:9.5px;font-weight:600;display:inline-block}
+.btn.o{background:#fff;color:#1b46b8;border:1px solid #1b46b8}
+tr.hl td{background:#f1f6ff}
+.base{height:22px;margin:0 -45px;background:linear-gradient(#d9dee8,#9aa3b5);border-radius:0 0 30px 30px}
+.base:before{content:"";display:block;width:120px;height:8px;margin:0 auto;background:#b7becc;border-radius:0 0 10px 10px}
+.cursor{position:absolute;left:640px;top:236px;width:34px}
+/* bottom */
+.feat{position:absolute;left:70px;top:770px;display:flex;align-items:center;gap:34px;color:#fff}
+.f{display:flex;align-items:center;gap:16px;font-size:26px;font-weight:600;line-height:1.15}
+.f svg{width:62px;height:62px}
+.sep{width:3px;height:70px;background:#d6a93f}
+.slogan{position:absolute;right:40px;top:800px;width:470px;text-align:center;font-style:italic;font-weight:700;font-size:28px;line-height:1.25;color:#0d1f5c}
+.orn{position:absolute;right:0;top:0;width:60px;height:900px;opacity:.35;
+ background:repeating-radial-gradient(circle at 30px 30px,#9fbbe6 0 4px,transparent 5px 14px);}
+</style></head><body>
+<div class="b">
+ <div class="cols"></div><div class="orn"></div>
+ <div class="goldarc"></div><div class="goldarc2"></div>
+
+ <svg class="logo" viewBox="0 0 200 200">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d57e"/><stop offset="1" stop-color="#b8862a"/></linearGradient></defs>
+  <g id="wreath" fill="url(#g)"></g>
+  <g stroke="#c9952b" stroke-width="5" fill="none" stroke-linecap="round">
+   <line x1="100" y1="40" x2="100" y2="150"/><line x1="55" y1="62" x2="145" y2="62"/>
+   <line x1="55" y1="62" x2="40" y2="110"/><line x1="55" y1="62" x2="70" y2="110"/>
+   <line x1="145" y1="62" x2="130" y2="110"/><line x1="145" y1="62" x2="160" y2="110"/>
+  </g>
+  <g fill="url(#g)">
+   <circle cx="100" cy="36" r="8"/>
+   <path d="M34 110 h42 a21 14 0 0 1 -42 0z"/><path d="M124 110 h42 a21 14 0 0 1 -42 0z"/>
+   <path d="M80 150 h40 l8 14 h-56z"/>
+  </g>
+ </svg>
+
+ <div class="title"><h1>ЕПСО</h1><p>Единая платформа<br>судебных органов</p></div>
+ <div class="vline"></div>
+ <div class="head">
+  <span class="pill">МОДУЛЬ ОЗНАКОМЛЕНИЯ</span>
+  <h2>Как посмотреть заявление</h2>
+  <h3>а также приговор или уведомление —<br>онлайн, без визита в суд</h3>
+ </div>
+
+ <div class="steps">
+  <div class="hd">4 простых шага:</div>
+  <div class="st"><div class="n">1</div>
+   <svg viewBox="0 0 24 24" fill="none" stroke="#1b46b8" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+   <div><b>Войдите на portal-sot.kz</b><span>Нажмите «Войти» и выберите «Вход по ЭЦП»</span></div></div>
+  <div class="st"><div class="n">2</div>
+   <svg viewBox="0 0 24 24" fill="none" stroke="#1b46b8" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+   <div><b>Откройте раздел «Ознакомление»</b><span>Плитка «Ознакомление с приговором / уведомлением»</span></div></div>
+  <div class="st"><div class="n">3</div>
+   <svg viewBox="0 0 24 24" fill="none" stroke="#1b46b8" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>
+   <div><b>Найдите своё заявление</b><span>По номеру дела, дате или статусу «Новое»</span></div></div>
+  <div class="st"><div class="n">4</div>
+   <svg viewBox="0 0 24 24" fill="none" stroke="#1b46b8" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+   <div><b>Нажмите «Открыть» и ознакомьтесь</b><span>Документ можно просмотреть и скачать в PDF</span></div></div>
+ </div>
+
+ <div class="lap">
+  <div class="scr"><div class="ui">
+   <div class="bar">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9952b" stroke-width="2"><path d="M12 3v17M5 7h14M5 7l-3 7h6zM19 7l-3 7h6zM8 20h8"/></svg>
+    <div><div class="t">ЕПСО</div><div class="s">Единая платформа<br>судебных органов</div></div>
+    <div class="r"><span class="lang">Қаз</span><span class="lang a">Рус</span><span class="lang">Выйти</span></div>
+   </div>
+   <div class="crumb">Главная › Ознакомление с приговором / уведомлением</div>
+   <h4>Мои документы для ознакомления</h4>
+   <div class="tabs"><span class="tab a">Все</span><span class="tab">Заявления</span><span class="tab">Приговоры</span><span class="tab">Уведомления</span></div>
+   <table>
+    <tr><th>№ дела</th><th>Документ</th><th>Дата</th><th>Статус</th><th></th></tr>
+    <tr class="hl"><td>7514-26-00-2/1043</td><td>Заявление</td><td>09.12.2026</td><td><span class="tag new">Новое</span></td><td><span class="btn">Открыть</span></td></tr>
+    <tr><td>7514-26-00-1/0877</td><td>Уведомление</td><td>02.12.2026</td><td><span class="tag new">Новое</span></td><td><span class="btn">Открыть</span></td></tr>
+    <tr><td>7514-26-00-1/0512</td><td>Приговор</td><td>18.11.2026</td><td><span class="tag ok">Ознакомлен</span></td><td><span class="btn o">Открыть</span></td></tr>
+    <tr><td>7514-26-00-2/0390</td><td>Заявление</td><td>04.11.2026</td><td><span class="tag ok">Ознакомлен</span></td><td><span class="btn o">Открыть</span></td></tr>
+   </table>
+  </div></div>
+  <div class="base"></div>
+  <svg class="cursor" viewBox="0 0 24 24"><path d="M5 2l14 11-6 1 4 8-3 1-4-8-5 4z" fill="#fff" stroke="#0d1f5c" stroke-width="1.5"/></svg>
+ </div>
+
+ <div class="feat">
+  <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Быстро<br>и удобно</div>
+  <div class="sep"></div>
+  <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8 12l3 3 5-6"/></svg>Надежно<br>и безопасно</div>
+  <div class="sep"></div>
+  <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Онлайн<br>24/7</div>
+ </div>
+ <div class="slogan">Ваши документы — всегда под рукой на portal-sot.kz</div>
+</div>
+<script>
+// laurel wreath
+const w=document.getElementById('wreath');let s='';
+for(let i=0;i<9;i++){for(const d of [115+i*16,65-i*16]){const a=d*Math.PI/180,x=100+86*Math.cos(a),y=100+86*Math.sin(a);
+ s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="6.5" ry="15" transform="rotate(${d} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;}}
+w.innerHTML=s;
+</script>
+</body></html>
